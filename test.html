@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Konfirmasi Data Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #33DD99;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .info {
+            text-align: center;
+            margin-top: 10px;
+            color: #555;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #33DD99;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Input Data</h2>
+
+    <form id="dataForm">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama">
+
+        <label>NIM</label>
+        <input type="text" id="nim" placeholder="20210001">
+
+        <label>Semester</label>
+        <input type="number" id="semester" placeholder="1-8">
+
+        <label>Program Studi</label>
+        <select id="prodi">
+            <option value="">-- Pilih --</option>
+            <option value="Teknik Sipil">Teknik Sipil</option>
+            <option value="Teknik Informatika">Teknik Informatika</option>
+            <option value="Teknik Mesin">Teknik Mesin</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="email@example.com">
+
+        <button type="button" onclick="kirimData()">Kirim Data</button>
+    </form>
+
+    <div class="info" id="infoData">Jumlah data tersimpan: 0</div>
+
+    <div class="kotak-informasi">
+        <h4>Informasi Pengiriman</h4>
+        <p>Apa yang terjadi saat Anda klik "Kirim Data"?</p>
+        <ul>
+            <li>Data ditampilkan di Console</li>
+            <li>Data disimpan di array</li>
+            <li>Jumlah data di-update</li>
+            <li>Form akan kosong kembali</li>
+        </ul>
+    </div>
+
+    <h3 style="text-align:center; margin-top:20px;">Tabel Mahasiswa</h3>
+    <table id="tabelMahasiswa">
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Info</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Budi Santoso</td>
+            <td>Prodi: Teknik Informatika | Semester: 3</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Siti Nurhaliza</td>
+            <td>Prodi: Teknik Sipil | Semester: 4</td>
+        </tr>
+    </table>
+</div>
+
+<script>
+    let dataMahasiswa = [];
+
+    function kirimData() {
+        let nama = document.getElementById("nama").value.trim();
+        let nim = document.getElementById("nim").value.trim();
+        let semester = document.getElementById("semester").value.trim();
+        let prodi = document.getElementById("prodi").value;
+        let email = document.getElementById("email").value.trim();
+
+        if (!nama || !nim || !semester || !prodi || !email) {
+            alert("Form tidak boleh kosong!");
+            document.getElementById("dataForm").reset();
+            return;
+        }
+
+        let data = {
+            nama: nama,
+            nim: nim,
+            semester: semester,
+            prodi: prodi,
+            email: email
+        };
+
+        console.log("Data dikirim:", data);
+
+        dataMahasiswa.push(data);
+
+        document.getElementById("infoData").textContent =
+            "Jumlah data tersimpan: " + dataMahasiswa.length;
+
+
+        let tabel = document.getElementById("tabelMahasiswa");
+        let barisBaru = tabel.insertRow(-1);
+        let kolomNo = barisBaru.insertCell(0);
+        let kolomNama = barisBaru.insertCell(1);
+        let kolomInfo = barisBaru.insertCell(2);
+
+        kolomNo.textContent = tabel.rows.length - 1;
+        kolomNama.textContent = nama;
+        kolomInfo.textContent = "Prodi: " + prodi + " | Semester: " + semester;
+
+
+        document.getElementById("dataForm").reset();
+    }
+</script>
+
+</body>
+</html>
